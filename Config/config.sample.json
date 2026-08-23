@@ -1,0 +1,69 @@
+{
+  // ============================================================================
+  // config.sample.json
+  // ----------------------------------------------------------------------------
+  // Example configuration for the Home Server Setup Wizard.
+  //
+  // NOTE: real config.json files written by the wizard are STRICT JSON (no
+  // comments) - this sample uses comments purely for documentation and must
+  // have them stripped (or just be used as a reference) before being renamed
+  // to config.json and reused. The wizard's own "reuse saved configuration"
+  // flow reads/writes real JSON automatically; you do not need to hand-edit
+  // this file unless you want to pre-seed answers before your first run.
+  //
+  // SECURITY: the ServerAdmin password is asked interactively every run and
+  // is NEVER written to config.json (see Save-Config in Modules/Common.ps1).
+  // Do not add a password field here - it will be ignored.
+  // ============================================================================
+
+  "ServerName": "HOME-SERVER01",                  // 1. Computer name (NetBIOS-safe, max 15 chars)
+  "ComputerDescription": "Varun's home server - file share, Minecraft, remote access",  // 2.
+  "MachineType": "Desktop",                       // 3. "Desktop" or "Laptop"
+
+  "Shares": [                                      // 4/5/6. One entry per SMB share
+    { "Path": "D:\\Shared", "Name": "Shared", "Permission": "ReadWrite" },
+    { "Path": "D:\\Media",  "Name": "Media",  "Permission": "ReadOnly"  }
+  ],
+
+  "UseTailscale": true,                            // 7.
+  "TailscaleAlreadyInstalled": false,              // 8.
+  "EnableMagicDNS": true,                          // 9.
+
+  "PrepareJellyfin": true,                         // 10. Firewall prep only, does not install Jellyfin
+  "PrepareNavidrome": false,                       // 11. Firewall prep only, does not install Navidrome
+
+  "ConfigureSMB": true,                            // 12.
+  "EnableRDP": true,                               // 13.
+  "RDPUsers": ["ServerAdmin"],                      // 14. Local usernames allowed to RDP in
+
+  "ConfigureFirewall": true,                       // 15.
+
+  "HostMinecraft": true,                           // 16.
+  "MinecraftEdition": "Java",                      // 17. "Java" or "Bedrock"
+  "MinecraftPort": 25565,                          // 18.
+  "MinecraftPublic": false,                        // 19. Safer default - toggle from the Manager GUI later
+
+  "EnableWakeOnLAN": true,                         // 20.
+  "LidCloseDoNothingOnAC": true,                   // 21. Laptops only, ignored for Desktop
+  "DisableSleep": true,                            // 22.
+  "DisableHibernate": true,                        // 23.
+  "DisableFastStartup": true,                      // 24.
+
+  "ConfigureActiveHours": true,                    // 25.
+  "ActiveHoursStart": 8,
+  "ActiveHoursEnd": 23,
+
+  "CreateServerAdmin": true,                       // 26.
+  "ServerAdminUsername": "ServerAdmin",            // 27. (password is #28, asked interactively - not stored)
+  "HideBuiltInAdministrator": true,                // 29.
+  "DisableGuestAccount": true,                     // 30.
+
+  "ConfigureServiceStartup": true,                 // 31.
+  "InstallOpenSSH": false,                         // 32.
+  "CreateMaintenanceTasks": true,                  // 33.
+
+  "SmbTailscaleOnly": true,                        // 34. Restrict SMB/RDP/Jellyfin/Navidrome to the Tailscale range only
+  "CustomFirewallPorts": [                         // 35. Any extra ports you want opened
+    { "Port": 8096, "Protocol": "TCP", "Scope": "Tailscale", "Label": "Jellyfin (manual test)" }
+  ]
+}

@@ -1,0 +1,12 @@
+# Runtime-generated files (created automatically by the scripts, not part of source)
+Logs/*
+!Logs/.gitkeep
+Reports/*
+!Reports/.gitkeep
+Rollback/*
+!Rollback/.gitkeep
+Config/config.json
+MinecraftManager/Data/*
+!MinecraftManager/Data/.gitkeep
+MinecraftManager/Logs/*
+!MinecraftManager/Logs/.gitkeep
